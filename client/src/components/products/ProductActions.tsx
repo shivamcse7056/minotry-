@@ -61,7 +61,7 @@ export const ProductActions = React.memo(function ProductActions({
     const url = getAbsoluteProductUrl(product.sku, appliedOffer?.offerId);
     const result = await shareProductLink({
       title: product.name,
-      text: `${product.name} (SKU: ${product.sku}) on Mintory`,
+      text: `${product.name} on Mintory`,
       url,
     });
 
@@ -69,7 +69,7 @@ export const ProductActions = React.memo(function ProductActions({
       dispatch(
         addToast({
           title: "Product link copied",
-          description: `Ready to share SKU ${product.sku}.`,
+          description: `Ready to share ${product.name}.`,
           variant: "primary",
         })
       );
@@ -102,17 +102,20 @@ export const ProductActions = React.memo(function ProductActions({
           <span className="text-xs font-semibold uppercase tracking-wider text-ink/60">
             Quantity
           </span>
-          <div className="inline-flex items-center rounded-xl border border-ink/15 bg-surface">
+          <div className="relative z-10 inline-flex items-center rounded-xl border border-ink/15 bg-surface">
             <button
               type="button"
               onClick={decrement}
               disabled={quantity <= 1 || outOfStock}
               aria-label="Decrease quantity"
-              className="flex h-10 w-10 items-center justify-center text-ink/75 hover:bg-ink/5 disabled:opacity-40 transition-colors duration-200 ease-in-out cursor-pointer"
+              className="flex h-10 w-10 items-center justify-center rounded-l-xl text-ink/75 hover:bg-ink/5 disabled:opacity-40 transition-colors duration-200 ease-in-out cursor-pointer pointer-events-auto"
             >
               <Minus className="h-4 w-4" />
             </button>
-            <span className="w-10 text-center font-mono text-sm font-bold text-ink">
+            <span
+              aria-live="polite"
+              className="w-10 text-center font-mono text-sm font-bold text-ink select-none"
+            >
               {quantity}
             </span>
             <button
@@ -120,7 +123,7 @@ export const ProductActions = React.memo(function ProductActions({
               onClick={increment}
               disabled={quantity >= product.stock || outOfStock}
               aria-label="Increase quantity"
-              className="flex h-10 w-10 items-center justify-center text-ink/75 hover:bg-ink/5 disabled:opacity-40 transition-colors duration-200 ease-in-out cursor-pointer"
+              className="flex h-10 w-10 items-center justify-center rounded-r-xl text-ink/75 hover:bg-ink/5 disabled:opacity-40 transition-colors duration-200 ease-in-out cursor-pointer pointer-events-auto"
             >
               <Plus className="h-4 w-4" />
             </button>

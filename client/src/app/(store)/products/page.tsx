@@ -6,7 +6,7 @@ import { Skeleton } from "@/components/ui";
 export const metadata: Metadata = {
   title: "All Products — Mintory",
   description:
-    "Browse all Mintory inventory products with SKU search, category, price, rating, and deal filters.",
+    "Browse all Mintory products with search, category, price, rating, and offer filters.",
 };
 
 export default function ProductsCatalogPage() {

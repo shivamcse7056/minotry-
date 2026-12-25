@@ -7,6 +7,7 @@ export interface User {
   role: UserRole;
   permissions: Permission[];
   isActive: boolean;
+  wishlist?: string[];
   lastLoginAt: string | null;
   createdAt: string;
 }

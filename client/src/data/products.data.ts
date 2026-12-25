@@ -64,7 +64,7 @@ export const PRODUCTS: Product[] = [
     reviewCount: 284,
     stock: 9,
     maxStock: 40,
-    badge: "FLASH DEAL",
+    badge: "NEW ARRIVAL",
     tags: ["flash", "bestseller", "top-rated"],
     imageSrc: "/images/hero-workspace.jpg",
     gallery: ["/images/hero-workspace.jpg", "/images/hero-audio.jpg"],
@@ -77,14 +77,13 @@ export const PRODUCTS: Product[] = [
       "Double-shot matte PBT keycaps in Mintory Slate finish",
     ],
     specs: [
-      { label: "Unique SKU", value: "MNT-KB-401" },
       { label: "Layout", value: "75% Compact (84 Keys)" },
       { label: "Weight", value: "720 g" },
       { label: "Battery", value: "4000 mAh Li-Po" },
       { label: "Warranty", value: "2 Years Replacement" },
     ],
     createdAt: "2026-12-20T10:00:00Z",
-    autoOfferLabel: "Flash Deal Savings",
+    autoOfferLabel: "New Arrival Savings",
     autoOfferPercent: 15,
   },
   {
@@ -112,7 +111,6 @@ export const PRODUCTS: Product[] = [
       "Custom 40mm titanium-coated dynamic drivers",
     ],
     specs: [
-      { label: "Unique SKU", value: "MNT-AU-205" },
       { label: "Connectivity", value: "Bluetooth 5.3 + 3.5mm Aux" },
       { label: "Weight", value: "256 g" },
       { label: "Battery Life", value: "42 hrs (ANC On)" },
@@ -147,7 +145,6 @@ export const PRODUCTS: Product[] = [
       "Scratch-resistant matte teal finish",
     ],
     specs: [
-      { label: "Unique SKU", value: "MNT-DR-118" },
       { label: "Capacity", value: "750 ml" },
       { label: "Material", value: "304 Stainless Steel" },
       { label: "Weight", value: "340 g" },
@@ -182,7 +179,6 @@ export const PRODUCTS: Product[] = [
       "3× USB 3.2 Gen 2 (10 Gbps) ports",
     ],
     specs: [
-      { label: "Unique SKU", value: "MNT-HB-309" },
       { label: "Shell", value: "CNC Anodized Aluminum" },
       { label: "Dimensions", value: "118 × 48 × 14 mm" },
       { label: "Cable Length", value: "20 cm Braided" },
@@ -214,10 +210,9 @@ export const PRODUCTS: Product[] = [
       "Snap-fit magnetic edges keep trays aligned cleanly",
       "Soft micro-suede base cushions watches and glasses",
       "Matte fingerprint-resistant polymer build",
-      "Includes 6 minimalist SKU-ready divider labels",
+      "Includes 6 minimalist divider labels",
     ],
     specs: [
-      { label: "Unique SKU", value: "MNT-ST-512" },
       { label: "Pieces", value: "4 Modular Trays" },
       { label: "Footprint", value: "260 × 180 mm" },
       { label: "Weight", value: "480 g" },
@@ -250,7 +245,6 @@ export const PRODUCTS: Product[] = [
       "USB powered — zero extra wall brick needed",
     ],
     specs: [
-      { label: "Unique SKU", value: "MNT-LT-602" },
       { label: "Length", value: "450 mm" },
       { label: "Color Temp", value: "2700K – 6500K" },
       { label: "Power", value: "5W USB-C" },
@@ -283,7 +277,6 @@ export const PRODUCTS: Product[] = [
       "Dishwasher-safe lid assembly",
     ],
     specs: [
-      { label: "Unique SKU", value: "MNT-DR-142" },
       { label: "Capacity", value: "480 ml" },
       { label: "Material", value: "Steel + Ceramic Lining" },
       { label: "Weight", value: "265 g" },
@@ -316,7 +309,6 @@ export const PRODUCTS: Product[] = [
       "Plush fleece-lined interior protection",
     ],
     specs: [
-      { label: "Unique SKU", value: "MNT-PR-704" },
       { label: "Fits Up To", value: '16" Laptop (365 × 255 mm)' },
       { label: "Exterior", value: "Recycled Slate Twill" },
       { label: "Weight", value: "310 g" },

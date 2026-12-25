@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useCallback, useState } from "react";
 import { CheckCircle2, RotateCcw, Truck } from "lucide-react";
 import { Card } from "@/components/ui";
 import type { Product } from "@/types/storefront.types";
@@ -21,24 +21,47 @@ export const ProductInfoTabs = React.memo(function ProductInfoTabs({
 }) {
   const [activeTab, setActiveTab] = useState<InfoTab>("description");
 
+  const handleTabKeyDown = useCallback(
+    (index: number) => (event: React.KeyboardEvent<HTMLButtonElement>) => {
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        setActiveTab(TABS[(index + 1) % TABS.length].key);
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        setActiveTab(TABS[(index - 1 + TABS.length) % TABS.length].key);
+      } else if (event.key === "Home") {
+        event.preventDefault();
+        setActiveTab(TABS[0].key);
+      } else if (event.key === "End") {
+        event.preventDefault();
+        setActiveTab(TABS[TABS.length - 1].key);
+      }
+    },
+    []
+  );
+
   return (
     <Card padding="none" className="overflow-hidden">
       <div
         role="tablist"
         aria-label="Product information"
-        className="flex overflow-x-auto border-b border-ink/10 bg-ink/[0.02]"
+        className="relative z-10 flex overflow-x-auto border-b border-ink/10 bg-ink/[0.02]"
       >
-        {TABS.map((tab) => {
+        {TABS.map((tab, idx) => {
           const active = activeTab === tab.key;
           return (
             <button
               key={tab.key}
+              id={`tab-${tab.key}`}
               type="button"
               role="tab"
               aria-selected={active}
+              aria-controls={`panel-${tab.key}`}
+              tabIndex={active ? 0 : -1}
               onClick={() => setActiveTab(tab.key)}
+              onKeyDown={handleTabKeyDown(idx)}
               className={cn(
-                "shrink-0 border-b-2 px-5 py-4 text-sm font-semibold transition-all duration-300 ease-in-out cursor-pointer",
+                "relative shrink-0 border-b-2 px-5 py-4 text-sm font-semibold transition-all duration-300 ease-in-out cursor-pointer pointer-events-auto",
                 active
                   ? "border-primary text-primary bg-surface"
                   : "border-transparent text-ink/60 hover:text-ink"
@@ -52,7 +75,12 @@ export const ProductInfoTabs = React.memo(function ProductInfoTabs({
 
       <div className="p-5 sm:p-7 transition-opacity duration-300 ease-in-out">
         {activeTab === "description" && (
-          <div className="space-y-5 max-w-3xl">
+          <div
+            id="panel-description"
+            role="tabpanel"
+            aria-labelledby="tab-description"
+            className="space-y-5 max-w-3xl"
+          >
             <p className="text-sm sm:text-[15px] leading-relaxed text-ink/80">
               {product.description}
             </p>
@@ -71,7 +99,12 @@ export const ProductInfoTabs = React.memo(function ProductInfoTabs({
         )}
 
         {activeTab === "specs" && (
-          <dl className="divide-y divide-ink/10 max-w-2xl">
+          <dl
+            id="panel-specs"
+            role="tabpanel"
+            aria-labelledby="tab-specs"
+            className="divide-y divide-ink/10 max-w-2xl"
+          >
             {product.specs.map((spec) => (
               <div
                 key={spec.label}
@@ -87,14 +120,19 @@ export const ProductInfoTabs = React.memo(function ProductInfoTabs({
         )}
 
         {activeTab === "shipping" && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-3xl">
+          <div
+            id="panel-shipping"
+            role="tabpanel"
+            aria-labelledby="tab-shipping"
+            className="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-3xl"
+          >
             <div className="flex items-start gap-3">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
                 <Truck className="h-5 w-5" />
               </span>
               <div>
                 <p className="text-sm font-bold text-ink">
-                  Same-Day Warehouse Dispatch
+                  Same-Day Dispatch
                 </p>
                 <p className="text-xs leading-relaxed text-ink/65 mt-1">
                   Orders placed before 4 PM ship the same business day. Free
@@ -112,11 +150,8 @@ export const ProductInfoTabs = React.memo(function ProductInfoTabs({
                   Easy 30-Day Returns
                 </p>
                 <p className="text-xs leading-relaxed text-ink/65 mt-1">
-                  Reference your unique SKU{" "}
-                  <span className="font-mono font-semibold text-ink">
-                    {product.sku}
-                  </span>{" "}
-                  for instant exchange or refund support.
+                  Reference your order ID for instant exchange or refund support
+                  within 30 days of delivery.
                 </p>
               </div>
             </div>

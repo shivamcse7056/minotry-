@@ -1,11 +1,10 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ChevronRight, Search, SearchX, X } from "lucide-react";
+import { Search, SearchX, X } from "lucide-react";
 import { ProductCard } from "@/components/home/ProductCard";
-import { Button, Card } from "@/components/ui";
+import { BackButton, Button, Card } from "@/components/ui";
 import {
   STOREFRONT_CONSTANTS,
   type PriceRangeKey,
@@ -178,30 +177,22 @@ export function CatalogView() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8 space-y-6 pb-16">
-      {/* Breadcrumbs */}
-      <nav
-        aria-label="Breadcrumb"
-        className="flex items-center gap-1.5 text-xs sm:text-sm text-ink/55"
-      >
-        <Link href="/" className="hover:text-primary transition-colors">
-          Home
-        </Link>
-        <ChevronRight className="h-3.5 w-3.5" />
-        <span className="font-semibold text-ink">All Products</span>
-      </nav>
+      {/* Back button */}
+      <div>
+        <BackButton fallbackHref="/" />
+      </div>
 
-      {/* Header + SKU/Product Search */}
+      {/* Header + Product Search */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wider text-primary">
-            Verified Warehouse Catalog
+            Curated Catalog
           </p>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-ink mt-1">
             All Products
           </h1>
           <p className="text-sm text-ink/65 mt-1">
-            Search by product name or unique SKU code (e.g.{" "}
-            <span className="font-mono font-semibold text-ink">MNT-KB-401</span>).
+            Explore our latest gear, accessories, and everyday essentials.
           </p>
         </div>
 
@@ -215,8 +206,8 @@ export function CatalogView() {
               setQuery(v);
               syncUrl(v, sortBy, filters);
             }}
-            placeholder="Search name or SKU code..."
-            aria-label="Search products by name or SKU"
+            placeholder="Search products..."
+            aria-label="Search products"
             className="h-11 w-full rounded-xl border border-ink/15 bg-surface pl-10 pr-4 text-sm text-ink placeholder:text-ink/40 focus:border-primary transition-colors"
           />
         </div>
@@ -254,7 +245,7 @@ export function CatalogView() {
                 No products match these filters
               </p>
               <p className="text-sm text-ink/60 max-w-sm">
-                Try broadening your price range, clearing the SKU search, or resetting filters.
+                Try broadening your price range, clearing your search, or resetting filters.
               </p>
               <Button variant="outline" size="sm" onClick={handleReset} className="mt-1">
                 Reset all filters

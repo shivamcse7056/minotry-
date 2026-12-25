@@ -9,7 +9,6 @@ export function buildWhatsAppShareUrl(
   const finalPrice = offer ? offer.finalPrice : product.price;
   const lines = [
     `Check out *${product.name}* on Mintory!`,
-    `SKU: ${product.sku}`,
     offer && offer.savingsAmount > 0
       ? `Offer Price: ${formatPrice(finalPrice)} (${offer.discountPercent}% OFF applied — MRP ${formatPrice(offer.originalPrice)})`
       : `Price: ${formatPrice(finalPrice)}`,

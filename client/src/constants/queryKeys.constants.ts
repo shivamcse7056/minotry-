@@ -10,6 +10,7 @@ export const QUERY_KEYS = {
   USERS: {
     ALL: ["users"] as const,
     LIST: () => [...QUERY_KEYS.USERS.ALL, "list"] as const,
+    WISHLIST: () => [...QUERY_KEYS.USERS.ALL, "wishlist"] as const,
   },
   STOREFRONT: {
     ALL: ["storefront"] as const,

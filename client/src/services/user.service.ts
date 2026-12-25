@@ -39,4 +39,31 @@ export const userService = {
     );
     return res.data.user;
   },
+
+  async getWishlist() {
+    const res = await apiRequest<{ wishlist: string[] }>(
+      API_ENDPOINTS.USERS.WISHLIST,
+      { method: "GET" }
+    );
+    return res.data.wishlist;
+  },
+
+  async addToWishlist(productId: string) {
+    const res = await apiRequest<{ wishlist: string[] }>(
+      API_ENDPOINTS.USERS.WISHLIST,
+      {
+        method: "POST",
+        body: JSON.stringify({ productId }),
+      }
+    );
+    return res.data.wishlist;
+  },
+
+  async removeFromWishlist(productId: string) {
+    const res = await apiRequest<{ wishlist: string[] }>(
+      API_ENDPOINTS.USERS.WISHLIST_ITEM(productId),
+      { method: "DELETE" }
+    );
+    return res.data.wishlist;
+  },
 };

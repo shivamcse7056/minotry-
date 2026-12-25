@@ -11,6 +11,7 @@ export interface IUser extends Document {
   isActive: boolean;
   passwordChangedAt: Date | null;
   lastLoginAt: Date | null;
+  wishlist: string[];
   createdAt: Date;
   updatedAt: Date;
 }
@@ -55,6 +56,10 @@ const userSchema = new Schema<IUser>(
       type: Date,
       default: null,
     },
+    wishlist: {
+      type: [String],
+      default: [],
+    },
   },
   {
     timestamps: true,
@@ -70,6 +75,7 @@ export function toSafeUserDTO(user: IUser): SafeUserDTO {
     role: user.role,
     permissions: ROLE_PERMISSIONS[user.role],
     isActive: user.isActive,
+    wishlist: Array.isArray(user.wishlist) ? user.wishlist : [],
     lastLoginAt: user.lastLoginAt ? user.lastLoginAt.toISOString() : null,
     createdAt: user.createdAt.toISOString(),
   };

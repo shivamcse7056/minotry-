@@ -2,7 +2,7 @@
 
 import React, { useCallback, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowRight, Mail, User as UserIcon } from "lucide-react";
 import { Alert, Button, Card, Input, PasswordInput } from "@/components/ui";
 import { ROUTES, UI_MESSAGES } from "@/constants";
@@ -15,6 +15,7 @@ type FieldErrors = Partial<Record<"name" | "email" | "password" | "confirmPasswo
 
 export function RegisterForm() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { register, isRegistering } = useAuth();
 
   const [name, setName] = useState("");
@@ -66,12 +67,15 @@ export function RegisterForm() {
           email: parsed.data.email,
           password: parsed.data.password,
         });
-        router.replace(ROUTES.HOME);
+        const nextRoute = searchParams.get("next");
+        const safeTarget =
+          nextRoute && nextRoute.startsWith("/") ? nextRoute : ROUTES.HOME;
+        router.replace(safeTarget);
       } catch (error) {
         setFormError(extractErrorMessage(error));
       }
     },
-    [name, email, password, confirmPassword, register, router]
+    [name, email, password, confirmPassword, register, router, searchParams]
   );
 
   return (

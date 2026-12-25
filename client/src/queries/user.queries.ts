@@ -5,13 +5,16 @@ import { QUERY_KEYS, ROLES, type UserRole } from "@/constants";
 import { userService } from "@/services/user.service";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { setUser } from "@/store/slices/auth.slice";
+import { setWishlistIds } from "@/store/slices/cart.slice";
 import { addToast } from "@/store/slices/ui.slice";
 import {
   selectCurrentUser,
   selectIsAuthenticated,
   selectUserRole,
 } from "@/store/selectors/auth.selectors";
+import { selectWishlistIds } from "@/store/selectors/cart.selectors";
 import type { User } from "@/types/auth.types";
+import type { Product } from "@/types/storefront.types";
 import { extractErrorMessage } from "@/utils/error";
 
 export function useUsersQuery() {
@@ -163,6 +166,83 @@ export function useUpdateUserRoleMutation() {
     },
     onSettled: () => {
       void queryClient.invalidateQueries({ queryKey: QUERY_KEYS.USERS.ALL });
+    },
+  });
+}
+
+/**
+ * Optimistic wishlist toggle:
+ * Immediately updates Redux wishlistIds, auth.user.wishlist & React Query cache;
+ * rolls back cleanly if the server request fails.
+ */
+export function useToggleWishlistMutation() {
+  const queryClient = useQueryClient();
+  const dispatch = useAppDispatch();
+  const currentUser = useAppSelector(selectCurrentUser);
+  const currentWishlist = useAppSelector(selectWishlistIds);
+
+  return useMutation({
+    mutationFn: ({
+      product,
+      removing,
+    }: {
+      product: Product;
+      removing: boolean;
+    }) =>
+      removing
+        ? userService.removeFromWishlist(product.id)
+        : userService.addToWishlist(product.id),
+    onMutate: async ({ product, removing }) => {
+      await queryClient.cancelQueries({ queryKey: QUERY_KEYS.USERS.WISHLIST() });
+      const previousIds = [...currentWishlist];
+      const nextIds = removing
+        ? previousIds.filter((id) => id !== product.id)
+        : Array.from(new Set([...previousIds, product.id]));
+
+      dispatch(setWishlistIds(nextIds));
+      queryClient.setQueryData<string[]>(QUERY_KEYS.USERS.WISHLIST(), nextIds);
+      if (currentUser) {
+        dispatch(setUser({ ...currentUser, wishlist: nextIds }));
+      }
+
+      dispatch(
+        addToast({
+          title: removing ? "Removed from wishlist" : "Saved to wishlist",
+          description: product.name,
+          variant: removing ? "neutral" : "primary",
+        })
+      );
+
+      return { previousIds, previousUser: currentUser };
+    },
+    onError: (error, _vars, context) => {
+      if (context?.previousIds) {
+        dispatch(setWishlistIds(context.previousIds));
+        queryClient.setQueryData<string[]>(
+          QUERY_KEYS.USERS.WISHLIST(),
+          context.previousIds
+        );
+      }
+      if (context?.previousUser) {
+        dispatch(setUser(context.previousUser));
+      }
+      dispatch(
+        addToast({
+          title: "Wishlist update failed",
+          description: extractErrorMessage(error),
+          variant: "emphasis",
+        })
+      );
+    },
+    onSuccess: (serverWishlist) => {
+      dispatch(setWishlistIds(serverWishlist));
+      queryClient.setQueryData<string[]>(
+        QUERY_KEYS.USERS.WISHLIST(),
+        serverWishlist
+      );
+      if (currentUser) {
+        dispatch(setUser({ ...currentUser, wishlist: serverWishlist }));
+      }
     },
   });
 }

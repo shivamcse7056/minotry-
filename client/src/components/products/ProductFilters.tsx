@@ -161,7 +161,7 @@ export const ProductFilters = React.memo(function ProductFilters({
         </p>
         <div className="flex flex-col gap-3">
           <Checkbox
-            label="On Offer / Flash Deals only"
+            label="On Offer / New Arrivals only"
             checked={filters.dealsOnly}
             onChange={(e) => onChange({ dealsOnly: e.target.checked })}
           />

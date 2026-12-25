@@ -70,4 +70,20 @@ export const userRepository = {
   countAll(): Promise<number> {
     return UserModel.countDocuments().exec();
   },
+
+  addToWishlist(id: string, productId: string): Promise<IUser | null> {
+    return UserModel.findByIdAndUpdate(
+      id,
+      { $addToSet: { wishlist: productId.trim() } },
+      { new: true }
+    ).exec();
+  },
+
+  removeFromWishlist(id: string, productId: string): Promise<IUser | null> {
+    return UserModel.findByIdAndUpdate(
+      id,
+      { $pull: { wishlist: productId.trim() } },
+      { new: true }
+    ).exec();
+  },
 };

@@ -9,5 +9,6 @@ export const STORE_CONSTANTS = {
   MODAL_IDS: {
     LOGOUT_ALL: "logout_all",
     REVOKE_SESSION: "revoke_session",
+    AUTH_REQUIRED: "auth_required",
   },
 } as const;

@@ -322,7 +322,7 @@ export function SiteHeader() {
                 autoFocus
                 value={searchQuery}
                 onChange={handleSearchChange}
-                placeholder="Search SKU, gear, headphones, bottles..."
+                placeholder="Search gear, headphones, bottles..."
                 className="h-11 flex-1 rounded-xl border border-ink/15 bg-surface pl-10 pr-4 text-base text-ink placeholder:text-ink/40 focus:border-primary"
               />
               <Button type="submit" size="sm" className="h-11">

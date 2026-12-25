@@ -13,7 +13,11 @@ import {
   setBootstrapping,
   setCredentials,
 } from "@/store/slices/auth.slice";
-import { selectTokenExpiresAt } from "@/store/selectors/auth.selectors";
+import { setWishlistIds } from "@/store/slices/cart.slice";
+import {
+  selectCurrentUser,
+  selectTokenExpiresAt,
+} from "@/store/selectors/auth.selectors";
 
 function hasSessionHintCookie(): boolean {
   if (typeof document === "undefined") return false;
@@ -32,8 +36,20 @@ function hasSessionHintCookie(): boolean {
 export function AuthBootstrap({ children }: { children: React.ReactNode }) {
   const store = useAppStore();
   const queryClient = useQueryClient();
+  const currentUser = useAppSelector(selectCurrentUser);
   const accessTokenExpiresAt = useAppSelector(selectTokenExpiresAt);
   const bootstrappedRef = useRef(false);
+
+  // Keep Redux wishlist in sync with the authenticated user profile
+  useEffect(() => {
+    if (currentUser) {
+      if (Array.isArray(currentUser.wishlist)) {
+        store.dispatch(setWishlistIds(currentUser.wishlist));
+      }
+    } else {
+      store.dispatch(setWishlistIds([]));
+    }
+  }, [currentUser?.id, store]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // 1. Register apiClient <-> Redux bridge once
   useEffect(() => {
@@ -41,10 +57,12 @@ export function AuthBootstrap({ children }: { children: React.ReactNode }) {
       getAccessToken: () => store.getState().auth.accessToken,
       onRefreshed: (data) => {
         store.dispatch(setCredentials(data));
+        store.dispatch(setWishlistIds(data.user.wishlist ?? []));
         queryClient.setQueryData(QUERY_KEYS.AUTH.ME(), data.user);
       },
       onRefreshFailed: (reason) => {
         store.dispatch(clearAuth({ reason: reason ?? null }));
+        store.dispatch(setWishlistIds([]));
         queryClient.clear();
       },
     });

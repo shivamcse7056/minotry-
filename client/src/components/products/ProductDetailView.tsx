@@ -1,11 +1,8 @@
 "use client";
 
-import React, { useCallback, useMemo, useState } from "react";
+import React, { useMemo } from "react";
 import Link from "next/link";
 import {
-  Check,
-  ChevronRight,
-  Copy,
   PackageCheck,
   RotateCcw,
   ShieldCheck,
@@ -14,12 +11,10 @@ import {
   Truck,
 } from "lucide-react";
 import { ProductCard } from "@/components/home/ProductCard";
-import { Badge, Card } from "@/components/ui";
+import { BackButton, Badge, Card } from "@/components/ui";
 import { getOfferById } from "@/data/offers.data";
 import { useCart } from "@/hooks/useCart";
 import { useProductsQuery } from "@/queries/storefront.queries";
-import { useAppDispatch } from "@/store/hooks";
-import { addToast } from "@/store/slices/ui.slice";
 import type { Product } from "@/types/storefront.types";
 import { formatPrice, resolveProductOffer } from "@/utils/pricing";
 import { ProductActions } from "./ProductActions";
@@ -33,10 +28,8 @@ export function ProductDetailView({
   product: Product;
   offerId?: string;
 }) {
-  const dispatch = useAppDispatch();
   const { data: allProducts = [] } = useProductsQuery();
   const { wishlistSet, addItem, toggleSaved } = useCart();
-  const [skuCopied, setSkuCopied] = useState(false);
 
   const heroOffer = useMemo(() => getOfferById(offerId), [offerId]);
 
@@ -61,54 +54,20 @@ export function ProductDetailView({
     return [...sameCategory, ...others].slice(0, 4);
   }, [allProducts, product.id, product.categorySlug]);
 
-  const handleCopySku = useCallback(async () => {
-    try {
-      await navigator.clipboard.writeText(product.sku);
-    } catch {
-      // Clipboard optional
-    }
-    setSkuCopied(true);
-    dispatch(
-      addToast({
-        title: `SKU ${product.sku} copied`,
-        description: "Use this unique code to look up or share the item anytime.",
-        variant: "primary",
-      })
-    );
-    window.setTimeout(() => setSkuCopied(false), 1800);
-  }, [product.sku, dispatch]);
-
   const stockPercent = Math.min(
     100,
     Math.round(((product.maxStock - product.stock) / product.maxStock) * 100)
   );
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8 space-y-12 sm:space-y-16 pb-16">
-      {/* Breadcrumbs */}
-      <nav
-        aria-label="Breadcrumb"
-        className="flex flex-wrap items-center gap-1.5 text-xs sm:text-sm text-ink/55"
-      >
-        <Link href="/" className="hover:text-primary transition-colors">
-          Home
-        </Link>
-        <ChevronRight className="h-3.5 w-3.5" />
-        <Link href="/products" className="hover:text-primary transition-colors">
-          Products
-        </Link>
-        <ChevronRight className="h-3.5 w-3.5" />
-        <Link
-          href={`/products?category=${encodeURIComponent(product.categorySlug)}`}
-          className="hover:text-primary transition-colors"
-        >
-          {product.category}
-        </Link>
-        <ChevronRight className="h-3.5 w-3.5" />
-        <span className="font-semibold text-ink truncate max-w-[200px] sm:max-w-xs">
-          {product.name}
-        </span>
-      </nav>
+    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8 space-y-10 sm:space-y-14 pb-16">
+      {/* Back Button & Product Details Heading */}
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-ink/10 pb-4">
+        <BackButton fallbackHref="/products" />
+        <p className="text-sm sm:text-base font-bold tracking-tight text-ink">
+          Product Details
+        </p>
+      </div>
 
       {/* Main Split Product Section */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
@@ -126,32 +85,17 @@ export function ProductDetailView({
         {/* Details & Actions */}
         <div className="lg:col-span-6 space-y-6">
           <div className="space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge variant="outline">{product.category}</Badge>
-                <span className="inline-flex items-center gap-1 text-xs font-semibold text-ink/80">
-                  <Star className="h-3.5 w-3.5 fill-primary text-primary" />
-                  <span className="font-mono">{product.rating.toFixed(1)}</span>
-                  <span className="text-ink/50 font-normal">
-                    ({product.reviewCount} reviews)
-                  </span>
+            {/* Highlighted Star Rating */}
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/25 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
+                <Star className="h-3.5 w-3.5 fill-primary text-primary" />
+                <span className="font-mono font-bold">
+                  {product.rating.toFixed(1)}
                 </span>
-              </div>
-
-              {/* Unique SKU chip with one-tap copy */}
-              <button
-                type="button"
-                onClick={handleCopySku}
-                title="Copy unique SKU code"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-ink/15 bg-ink/[0.03] px-2.5 py-1 font-mono text-[11px] font-semibold text-ink/80 hover:border-primary/40 hover:text-primary transition-colors duration-200 ease-in-out cursor-pointer"
-              >
-                <span>SKU: {product.sku}</span>
-                {skuCopied ? (
-                  <Check className="h-3 w-3 text-primary" />
-                ) : (
-                  <Copy className="h-3 w-3 opacity-70" />
-                )}
-              </button>
+                <span className="text-ink/60 font-medium">
+                  ({product.reviewCount} reviews)
+                </span>
+              </span>
             </div>
 
             <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-ink leading-tight">
@@ -193,9 +137,7 @@ export function ProductDetailView({
             {appliedOffer ? (
               <div className="flex items-center gap-2 text-xs font-semibold text-primary">
                 <Sparkles className="h-4 w-4 shrink-0" />
-                <span>
-                  {appliedOffer.label} — discount automatically applied (no code needed).
-                </span>
+                <span>{appliedOffer.label} — discount applied.</span>
               </div>
             ) : (
               <p className="text-xs text-ink/55">
@@ -224,7 +166,11 @@ export function ProductDetailView({
           </div>
 
           {/* Buy Now, Add to Cart, Share & WhatsApp Share */}
-          <ProductActions product={product} appliedOffer={appliedOffer} />
+          <ProductActions
+            key={product.id}
+            product={product}
+            appliedOffer={appliedOffer}
+          />
 
           {/* Guarantees Row */}
           <div className="grid grid-cols-3 gap-3 border-t border-ink/10 pt-5 text-center sm:text-left">
@@ -243,7 +189,7 @@ export function ProductDetailView({
             <div className="flex flex-col sm:flex-row items-center gap-2">
               <ShieldCheck className="h-4 w-4 text-primary shrink-0" />
               <span className="text-[11px] sm:text-xs font-medium text-ink/75">
-                Verified SKU
+                Quality Verified
               </span>
             </div>
           </div>
@@ -261,7 +207,7 @@ export function ProductDetailView({
               You Might Also Like
             </p>
             <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-ink mt-1">
-              Related Inventory
+              Related Products
             </h2>
           </div>
           <Link

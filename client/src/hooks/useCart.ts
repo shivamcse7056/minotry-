@@ -1,16 +1,18 @@
 "use client";
 
 import { useCallback, useMemo } from "react";
+import { STORE_CONSTANTS } from "@/constants";
+import { useToggleWishlistMutation } from "@/queries/user.queries";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import {
   addToCart,
   clearCart,
   removeFromCart,
   setCartDrawerOpen,
-  toggleWishlist,
   updateCartQuantity,
 } from "@/store/slices/cart.slice";
-import { addToast } from "@/store/slices/ui.slice";
+import { addToast, openModal } from "@/store/slices/ui.slice";
+import { selectIsAuthenticated } from "@/store/selectors/auth.selectors";
 import {
   selectCartCount,
   selectCartDrawerOpen,
@@ -26,6 +28,8 @@ import type { AppliedOfferInfo, Product } from "@/types/storefront.types";
 
 export function useCart() {
   const dispatch = useAppDispatch();
+  const isAuthenticated = useAppSelector(selectIsAuthenticated);
+  const toggleWishlistMutation = useToggleWishlistMutation();
   const items = useAppSelector(selectCartItems);
   const wishlistIds = useAppSelector(selectWishlistIds);
   const cartDrawerOpen = useAppSelector(selectCartDrawerOpen);
@@ -85,17 +89,14 @@ export function useCart() {
 
   const toggleSaved = useCallback(
     (product: Product) => {
+      if (!isAuthenticated) {
+        dispatch(openModal(STORE_CONSTANTS.MODAL_IDS.AUTH_REQUIRED));
+        return;
+      }
       const removing = wishlistSet.has(product.id);
-      dispatch(toggleWishlist(product.id));
-      dispatch(
-        addToast({
-          title: removing ? "Removed from wishlist" : "Saved to wishlist",
-          description: product.name,
-          variant: removing ? "neutral" : "primary",
-        })
-      );
+      toggleWishlistMutation.mutate({ product, removing });
     },
-    [dispatch, wishlistSet]
+    [dispatch, isAuthenticated, wishlistSet, toggleWishlistMutation]
   );
 
   const openDrawer = useCallback(

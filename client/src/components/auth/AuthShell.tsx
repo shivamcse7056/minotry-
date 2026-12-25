@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { Boxes } from "lucide-react";
+import { BackButton } from "@/components/ui";
 import { ROUTES, UI_MESSAGES } from "@/constants";
 import { AuthBrandPanel } from "./AuthBrandPanel";
 
@@ -27,7 +28,15 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
           </span>
         </header>
 
-        <div className="flex-1 flex items-center justify-center py-8 sm:py-12">
+        <div className="hidden lg:flex items-center pt-1">
+          <BackButton fallbackHref={ROUTES.HOME} />
+        </div>
+
+        <div className="flex lg:hidden items-center pt-4">
+          <BackButton fallbackHref={ROUTES.HOME} />
+        </div>
+
+        <div className="flex-1 flex items-center justify-center py-6 sm:py-10">
           <div className="w-full max-w-[430px]">{children}</div>
         </div>
 

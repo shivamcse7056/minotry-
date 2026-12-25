@@ -101,6 +101,9 @@ const cartSlice = createSlice({
         state.wishlistIds.push(id);
       }
     },
+    setWishlistIds(state, action: PayloadAction<string[]>) {
+      state.wishlistIds = Array.from(new Set(action.payload));
+    },
     setSearchQuery(state, action: PayloadAction<string>) {
       state.searchQuery = action.payload;
     },
@@ -125,6 +128,7 @@ export const {
   updateCartQuantity,
   clearCart,
   toggleWishlist,
+  setWishlistIds,
   setSearchQuery,
   setSelectedCategory,
   setCartDrawerOpen,

@@ -39,6 +39,27 @@ export const sessionIdParamSchema = z.object({
   }),
 });
 
+export const addWishlistSchema = z.object({
+  body: z.object({
+    productId: z
+      .string()
+      .trim()
+      .min(1, "Product ID is required")
+      .max(64, "Product ID is too long"),
+  }),
+});
+
+export const wishlistParamSchema = z.object({
+  params: z.object({
+    productId: z
+      .string()
+      .trim()
+      .min(1, "Product ID is required")
+      .max(64, "Product ID is too long"),
+  }),
+});
+
 export type UpdateProfileInput = z.infer<typeof updateProfileSchema>["body"];
 export type ChangePasswordInput = z.infer<typeof changePasswordSchema>["body"];
 export type UpdateRoleInput = z.infer<typeof updateRoleSchema>["body"];
+export type AddWishlistInput = z.infer<typeof addWishlistSchema>["body"];

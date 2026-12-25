@@ -25,6 +25,7 @@ export interface SafeUserDTO {
   role: UserRole;
   permissions: readonly Permission[];
   isActive: boolean;
+  wishlist: string[];
   lastLoginAt: string | null;
   createdAt: string;
 }

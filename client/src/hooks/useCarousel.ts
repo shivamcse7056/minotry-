@@ -6,35 +6,37 @@ export interface UseCarouselOptions {
   total: number;
   intervalMs: number;
   autoPlay?: boolean;
+  paused?: boolean;
 }
 
 export function useCarousel({
   total,
   intervalMs,
   autoPlay = true,
+  paused = false,
 }: UseCarouselOptions) {
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [rawIndex, setRawIndex] = useState(0);
   const [interactionTick, setInteractionTick] = useState(0);
   const touchStartXRef = useRef<number | null>(null);
 
   const safeTotal = Math.max(1, total);
+  const activeIndex = ((rawIndex % safeTotal) + safeTotal) % safeTotal;
 
   const goTo = useCallback(
     (index: number) => {
-      setActiveIndex(((index % safeTotal) + safeTotal) % safeTotal);
-      // Reset autoplay timer whenever user navigates manually
+      setRawIndex(((index % safeTotal) + safeTotal) % safeTotal);
       setInteractionTick((t) => t + 1);
     },
     [safeTotal]
   );
 
   const next = useCallback(() => {
-    setActiveIndex((prev) => (prev + 1) % safeTotal);
+    setRawIndex((prev) => (prev + 1) % safeTotal);
     setInteractionTick((t) => t + 1);
   }, [safeTotal]);
 
   const prev = useCallback(() => {
-    setActiveIndex((prev) => (prev - 1 + safeTotal) % safeTotal);
+    setRawIndex((prev) => (prev - 1 + safeTotal) % safeTotal);
     setInteractionTick((t) => t + 1);
   }, [safeTotal]);
 
@@ -56,20 +58,14 @@ export function useCarousel({
   );
 
   useEffect(() => {
-    if (!autoPlay || safeTotal <= 1) return;
-    if (
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      return;
-    }
+    if (!autoPlay || paused || safeTotal <= 1) return;
 
     const timer = window.setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % safeTotal);
+      setRawIndex((prev) => (prev + 1) % safeTotal);
     }, intervalMs);
 
     return () => window.clearInterval(timer);
-  }, [autoPlay, safeTotal, intervalMs, interactionTick]);
+  }, [autoPlay, paused, safeTotal, intervalMs, interactionTick]);
 
   return useMemo(
     () => ({

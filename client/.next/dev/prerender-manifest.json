@@ -1,6 +1,25 @@
 {
   "version": 4,
-  "routes": {},
-  "dynamicRoutes": {},
+  "routes": {
+    "/products/MNT-KB-401": {},
+    "/products/MNT-AU-205": {},
+    "/products/MNT-DR-118": {},
+    "/products/MNT-HB-309": {},
+    "/products/MNT-ST-512": {},
+    "/products/MNT-LT-602": {},
+    "/products/MNT-DR-142": {},
+    "/products/MNT-PR-704": {}
+  },
+  "dynamicRoutes": {
+    "/products/[sku]": {
+      "dataRoute": null,
+      "dataRouteRegex": null,
+      "fallback": null,
+      "fallbackRevalidate": false,
+      "fallbackSourceRoute": "/products/[sku]",
+      "routeRegex": "^\\/products\\/([^/]+?)(?:\\/)?$",
+      "allowHeader": []
+    }
+  },
   "notFoundRoutes": []
 }

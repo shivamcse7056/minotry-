@@ -10,7 +10,7 @@ export const STOREFRONT_CONSTANTS = {
     { label: "Home", href: "/" },
     { label: "Products", href: "/products" },
     { label: "Offers", href: "/#offers" },
-    { label: "Categories", href: "/#categories" },
+    { label: "New Arrivals", href: "/#new-arrivals" },
   ] as const,
   PRODUCT_TABS: [
     { key: "all", label: "All Products" },
@@ -43,8 +43,8 @@ export const STOREFRONT_CONSTANTS = {
       title: "Shop",
       links: [
         { label: "All Products", href: "/products" },
-        { label: "Flash Deals", href: "/products?deals=1" },
         { label: "New Arrivals", href: "/products?sort=newest" },
+        { label: "Special Offers", href: "/products?deals=1" },
         { label: "Top Rated", href: "/products?sort=rating-desc" },
       ],
     },

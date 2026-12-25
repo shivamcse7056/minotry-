@@ -3,11 +3,11 @@ import type { OfferSlide } from "@/types/storefront.types";
 export const HERO_OFFERS: OfferSlide[] = [
   {
     id: "offer-flash-40",
-    badge: "Flash Offer · Limited Stock",
+    badge: "New Arrival · Limited Stock",
     title: "Up to 40% Off",
     highlight: "Smart Workspace Essentials",
     subtitle:
-      "Upgrade your desk with our flagship tactile mechanical keyboard. Offer applies automatically on the product page.",
+      "Upgrade your desk with our flagship tactile mechanical keyboard. Limited-time savings available now.",
     ctaLabel: "Shop Offer Now",
     secondaryLabel: "Explore All Products",
     targetSku: "MNT-KB-401",
@@ -24,7 +24,7 @@ export const HERO_OFFERS: OfferSlide[] = [
     title: "Flat 20% Off",
     highlight: "Studio Wireless Audio",
     subtitle:
-      "Precision active noise cancellation designed for deep focus. Instant 20% discount applied automatically.",
+      "Precision active noise cancellation designed for deep focus. Instant 20% discount on this new release.",
     ctaLabel: "View Offer Details",
     secondaryLabel: "Browse Catalog",
     targetSku: "MNT-AU-205",
@@ -41,7 +41,7 @@ export const HERO_OFFERS: OfferSlide[] = [
     title: "Extra 15% Off",
     highlight: "7-in-1 Aluminum Desk Hub",
     subtitle:
-      "Single-cable connectivity for 4K display, 100W charging, and high-speed transfers. Savings applied automatically.",
+      "Single-cable connectivity for 4K display, 100W charging, and high-speed transfers. Extra savings on this bundle.",
     ctaLabel: "Claim Hub Offer",
     secondaryLabel: "Compare Products",
     targetSku: "MNT-HB-309",
@@ -57,7 +57,7 @@ export const HERO_OFFERS: OfferSlide[] = [
     title: "Flat 25% Off",
     highlight: "Insulated Steel Bottle",
     subtitle:
-      "24-hour cold retention in a signature matte teal finish. Direct warehouse offer pre-applied for instant checkout.",
+      "24-hour cold retention in a signature matte teal finish. Direct offer available for instant checkout.",
     ctaLabel: "Grab This Deal",
     secondaryLabel: "See All Deals",
     targetSku: "MNT-DR-118",

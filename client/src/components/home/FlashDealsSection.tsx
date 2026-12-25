@@ -2,7 +2,7 @@
 
 import React, { useMemo } from "react";
 import Link from "next/link";
-import { ArrowRight, Zap } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useCart } from "@/hooks/useCart";
 import { useProductsQuery } from "@/queries/storefront.queries";
 import { ProductCard } from "./ProductCard";
@@ -18,26 +18,20 @@ export function FlashDealsSection() {
 
   return (
     <section
-      id="flash-deals"
-      aria-label="Flash deals"
+      id="new-arrivals"
+      aria-label="New arrivals"
       className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-5"
     >
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-        <div className="space-y-1">
-          <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-primary">
-            <Zap className="h-3.5 w-3.5 fill-primary" />
-            Live Warehouse Drops
-          </div>
-          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-ink">
-            Flash Deals — Selling Fast
-          </h2>
-        </div>
+        <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-ink">
+          New Arrivals
+        </h2>
 
         <Link
-          href="/products?deals=1"
+          href="/products?sort=newest"
           className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary/80 transition-colors duration-200 ease-in-out"
         >
-          View all deals
+          View all
           <ArrowRight className="h-4 w-4" />
         </Link>
       </div>

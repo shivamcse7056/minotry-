@@ -140,9 +140,6 @@ export function CartDrawer() {
                           >
                             {product.name}
                           </Link>
-                          <p className="text-[11px] font-mono text-ink/45 mt-0.5">
-                            SKU: {product.sku}
-                          </p>
                           {item.appliedOfferLabel && (
                             <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-semibold text-primary">
                               <Sparkles className="h-2.5 w-2.5" />

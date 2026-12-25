@@ -4,7 +4,14 @@ import React from "react";
 import { Loader2 } from "lucide-react";
 import { cn } from "@/utils/cn";
 
-export type ButtonVariant = "primary" | "secondary" | "outline" | "ghost" | "ink";
+export type ButtonVariant =
+  | "primary"
+  | "secondary"
+  | "outline"
+  | "ghost"
+  | "ghostLight"
+  | "surface"
+  | "ink";
 export type ButtonSize = "sm" | "md" | "lg";
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -20,12 +27,16 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
     "bg-primary text-surface hover:bg-primary/90 active:bg-primary/85 shadow-sm shadow-primary/20",
   ink: "bg-ink text-surface hover:bg-ink/90 active:bg-ink/85 shadow-sm shadow-ink/15",
+  surface:
+    "bg-surface text-ink hover:bg-surface/90 active:bg-surface/85 shadow-md shadow-ink/15",
   secondary:
     "bg-primary/10 text-primary hover:bg-primary/15 active:bg-primary/20",
   outline:
     "border border-ink/20 bg-surface text-ink hover:bg-ink/5 active:bg-ink/10",
   ghost:
     "bg-transparent text-ink/75 hover:bg-ink/5 hover:text-ink active:bg-ink/10",
+  ghostLight:
+    "border border-surface/35 bg-transparent text-surface hover:bg-surface/15 active:bg-surface/20",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {

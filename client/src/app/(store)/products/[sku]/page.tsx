@@ -18,7 +18,7 @@ export async function generateMetadata({
     return { title: "Product Not Found — Mintory" };
   }
   return {
-    title: `${product.name} (${product.sku}) — Mintory`,
+    title: `${product.name} — Mintory`,
     description: product.description,
   };
 }

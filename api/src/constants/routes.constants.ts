@@ -18,6 +18,8 @@ export const API_ROUTES = {
     BASE: "/users",
     ME: "/me",
     PASSWORD: "/me/password",
+    WISHLIST: "/me/wishlist",
+    WISHLIST_ITEM: "/me/wishlist/:productId",
     ROLE: "/:id/role",
   },
 } as const;

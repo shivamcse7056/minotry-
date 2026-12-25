@@ -54,27 +54,30 @@ export const ProductCard = React.memo(function ProductCard({
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-2xl border border-ink/10 bg-surface transition-all duration-300 ease-in-out hover:border-primary/35 hover:shadow-lg hover:shadow-ink/[0.06]">
-      {/* Image area linking directly to /products/[sku] */}
-      <Link
-        href={productHref}
-        className="relative block aspect-[4/3] w-full overflow-hidden bg-ink/[0.03]"
-      >
-        <Image
-          src={product.imageSrc}
-          alt={product.name}
-          fill
-          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-          className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
-        />
+      {/* Image area linking directly to product page; wishlist button sits as a sibling */}
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-ink/[0.03]">
+        <Link
+          href={productHref}
+          aria-label={`View ${product.name}`}
+          className="relative block h-full w-full"
+        >
+          <Image
+            src={product.imageSrc}
+            alt={product.name}
+            fill
+            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+            className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
+          />
 
-        {product.badge && (
-          <Badge
-            variant="solid"
-            className="absolute left-2.5 top-2.5 text-[10px] sm:text-[11px] font-mono"
-          >
-            {product.badge}
-          </Badge>
-        )}
+          {product.badge && (
+            <Badge
+              variant="solid"
+              className="absolute left-2.5 top-2.5 text-[10px] sm:text-[11px] font-mono"
+            >
+              {product.badge}
+            </Badge>
+          )}
+        </Link>
 
         <button
           type="button"
@@ -82,7 +85,7 @@ export const ProductCard = React.memo(function ProductCard({
           aria-label={isWishlisted ? "Remove from wishlist" : "Save to wishlist"}
           aria-pressed={isWishlisted}
           className={cn(
-            "absolute right-2.5 top-2.5 z-10 flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full border backdrop-blur-sm transition-all duration-300 ease-in-out cursor-pointer",
+            "absolute right-2.5 top-2.5 z-10 flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full border backdrop-blur-sm transition-all duration-300 ease-in-out cursor-pointer pointer-events-auto",
             isWishlisted
               ? "border-primary bg-primary text-surface"
               : "border-ink/12 bg-surface/90 text-ink/70 hover:text-primary"
@@ -90,13 +93,12 @@ export const ProductCard = React.memo(function ProductCard({
         >
           <Heart className={cn("h-4 w-4", isWishlisted && "fill-current")} />
         </button>
-      </Link>
+      </div>
 
       {/* Body */}
       <div className="flex flex-1 flex-col gap-2 p-3.5 sm:p-4">
-        <div className="flex items-center justify-between gap-2 text-[11px] text-ink/55">
-          <span className="truncate font-mono">{product.sku}</span>
-          <span className="inline-flex items-center gap-1 shrink-0 font-mono text-ink/80">
+        <div className="flex items-center justify-end text-[11px]">
+          <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 font-mono font-semibold text-primary">
             <Star className="h-3 w-3 fill-primary text-primary" />
             {product.rating.toFixed(1)}
           </span>

@@ -51,7 +51,7 @@ export function SiteFooter() {
             </Link>
 
             <p className="text-sm leading-relaxed text-surface/70 max-w-sm">
-              Inventory-first shopping experience. Every flash offer, unit
+              Inventory-first shopping experience. Every new arrival, unit
               count, and shipment is synced in real time with secure rotating
               sessions.
             </p>

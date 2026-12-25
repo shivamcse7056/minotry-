@@ -8,3 +8,4 @@ export { Alert, type AlertProps } from "./Alert";
 export { Modal, type ModalProps } from "./Modal";
 export { Skeleton } from "./Skeleton";
 export { ToastHost } from "./Toast";
+export { BackButton, type BackButtonProps } from "./BackButton";

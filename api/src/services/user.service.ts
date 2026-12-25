@@ -92,4 +92,40 @@ export const userService = {
     }
     return toSafeUserDTO(updated);
   },
+
+  async getWishlist(userId: string): Promise<string[]> {
+    const user = await userRepository.findById(userId);
+    if (!user) {
+      throw new AppError(
+        MESSAGES.USER_NOT_FOUND,
+        HTTP_STATUS.NOT_FOUND,
+        ERROR_CODES.USER_NOT_FOUND
+      );
+    }
+    return Array.isArray(user.wishlist) ? user.wishlist : [];
+  },
+
+  async addToWishlist(userId: string, productId: string): Promise<string[]> {
+    const updated = await userRepository.addToWishlist(userId, productId);
+    if (!updated) {
+      throw new AppError(
+        MESSAGES.USER_NOT_FOUND,
+        HTTP_STATUS.NOT_FOUND,
+        ERROR_CODES.USER_NOT_FOUND
+      );
+    }
+    return Array.isArray(updated.wishlist) ? updated.wishlist : [];
+  },
+
+  async removeFromWishlist(userId: string, productId: string): Promise<string[]> {
+    const updated = await userRepository.removeFromWishlist(userId, productId);
+    if (!updated) {
+      throw new AppError(
+        MESSAGES.USER_NOT_FOUND,
+        HTTP_STATUS.NOT_FOUND,
+        ERROR_CODES.USER_NOT_FOUND
+      );
+    }
+    return Array.isArray(updated.wishlist) ? updated.wishlist : [];
+  },
 };

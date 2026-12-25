@@ -34,8 +34,8 @@ export function PromoBanner() {
           <Link href="/products/MNT-HB-309?offer=offer-bundle-15">
             <Button
               size="lg"
+              variant="surface"
               fullWidth
-              className="bg-surface text-ink hover:bg-surface/90"
               rightIcon={<ArrowRight className="h-4 w-4" />}
             >
               View Desk Hub Offer
@@ -44,9 +44,8 @@ export function PromoBanner() {
           <Link href={ROUTES.REGISTER}>
             <Button
               size="lg"
-              variant="ghost"
+              variant="ghostLight"
               fullWidth
-              className="border border-surface/35 text-surface hover:bg-surface/15 hover:text-surface"
             >
               Create Account
             </Button>

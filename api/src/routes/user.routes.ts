@@ -6,9 +6,11 @@ import { requireRole } from "../middlewares/authorize.middleware";
 import { passwordRateLimiter } from "../middlewares/rateLimit.middleware";
 import { validate } from "../middlewares/validate.middleware";
 import {
+  addWishlistSchema,
   changePasswordSchema,
   updateProfileSchema,
   updateRoleSchema,
+  wishlistParamSchema,
 } from "../validators/user.validator";
 
 const router = Router();
@@ -26,6 +28,20 @@ router.patch(
   passwordRateLimiter,
   validate(changePasswordSchema),
   userController.changePassword
+);
+
+router.get(API_ROUTES.USERS.WISHLIST, userController.getWishlist);
+
+router.post(
+  API_ROUTES.USERS.WISHLIST,
+  validate(addWishlistSchema),
+  userController.addToWishlist
+);
+
+router.delete(
+  API_ROUTES.USERS.WISHLIST_ITEM,
+  validate(wishlistParamSchema),
+  userController.removeFromWishlist
 );
 
 router.get("/", requireRole(ROLES.ADMIN), userController.list);

@@ -21,6 +21,9 @@ export const API_ENDPOINTS = {
     LIST: "/users",
     UPDATE_PROFILE: "/users/me",
     CHANGE_PASSWORD: "/users/me/password",
+    WISHLIST: "/users/me/wishlist",
+    WISHLIST_ITEM: (productId: string) =>
+      `/users/me/wishlist/${encodeURIComponent(productId)}`,
     UPDATE_ROLE: (id: string) => `/users/${id}/role`,
   },
 } as const;

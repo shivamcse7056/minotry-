@@ -2,6 +2,7 @@ import type { Request, Response } from "express";
 import { AUTH_CONSTANTS, HTTP_STATUS, MESSAGES } from "../constants";
 import { userService } from "../services/user.service";
 import type {
+  AddWishlistInput,
   ChangePasswordInput,
   UpdateProfileInput,
   UpdateRoleInput,
@@ -41,5 +42,22 @@ export const userController = {
     const { role } = req.body as UpdateRoleInput;
     const user = await userService.updateRole(req.user!.id, targetUserId, role);
     sendSuccess(res, MESSAGES.ROLE_UPDATED, { user }, HTTP_STATUS.OK);
+  }),
+
+  getWishlist: asyncHandler(async (req: Request, res: Response) => {
+    const wishlist = await userService.getWishlist(req.user!.id);
+    sendSuccess(res, MESSAGES.WISHLIST_FETCHED, { wishlist }, HTTP_STATUS.OK);
+  }),
+
+  addToWishlist: asyncHandler(async (req: Request, res: Response) => {
+    const { productId } = req.body as AddWishlistInput;
+    const wishlist = await userService.addToWishlist(req.user!.id, productId);
+    sendSuccess(res, MESSAGES.WISHLIST_ADDED, { wishlist }, HTTP_STATUS.OK);
+  }),
+
+  removeFromWishlist: asyncHandler(async (req: Request, res: Response) => {
+    const productId = String(req.params.productId);
+    const wishlist = await userService.removeFromWishlist(req.user!.id, productId);
+    sendSuccess(res, MESSAGES.WISHLIST_REMOVED, { wishlist }, HTTP_STATUS.OK);
   }),
 };
