@@ -1,0 +1,51 @@
+{
+  "app": {
+    "[project]/client/src/app/(auth)/forgot-password/page": [
+      "static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2",
+      "static/media/9a321a2c78eff0b5-s.p.1bkzbscqrt8rl.woff2"
+    ],
+    "[project]/client/src/app/(auth)/login/page": [
+      "static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2",
+      "static/media/9a321a2c78eff0b5-s.p.1bkzbscqrt8rl.woff2"
+    ],
+    "[project]/client/src/app/(auth)/register/page": [
+      "static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2",
+      "static/media/9a321a2c78eff0b5-s.p.1bkzbscqrt8rl.woff2"
+    ],
+    "[project]/client/src/app/(protected)/admin/users/page": [
+      "static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2",
+      "static/media/9a321a2c78eff0b5-s.p.1bkzbscqrt8rl.woff2"
+    ],
+    "[project]/client/src/app/(protected)/dashboard/page": [
+      "static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2",
+      "static/media/9a321a2c78eff0b5-s.p.1bkzbscqrt8rl.woff2"
+    ],
+    "[project]/client/src/app/(protected)/sessions/page": [
+      "static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2",
+      "static/media/9a321a2c78eff0b5-s.p.1bkzbscqrt8rl.woff2"
+    ],
+    "[project]/client/src/app/(protected)/settings/page": [
+      "static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2",
+      "static/media/9a321a2c78eff0b5-s.p.1bkzbscqrt8rl.woff2"
+    ],
+    "[project]/client/src/app/(store)/page": [
+      "static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2",
+      "static/media/9a321a2c78eff0b5-s.p.1bkzbscqrt8rl.woff2"
+    ],
+    "[project]/client/src/app/(store)/products/[sku]/page": [
+      "static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2",
+      "static/media/9a321a2c78eff0b5-s.p.1bkzbscqrt8rl.woff2"
+    ],
+    "[project]/client/src/app/(store)/products/page": [
+      "static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2",
+      "static/media/9a321a2c78eff0b5-s.p.1bkzbscqrt8rl.woff2"
+    ],
+    "[project]/client/src/app/_not-found/page": [
+      "static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2",
+      "static/media/9a321a2c78eff0b5-s.p.1bkzbscqrt8rl.woff2"
+    ]
+  },
+  "appUsingSizeAdjust": true,
+  "pages": {},
+  "pagesUsingSizeAdjust": false
+}

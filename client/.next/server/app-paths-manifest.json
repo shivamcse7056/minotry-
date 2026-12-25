@@ -1,0 +1,15 @@
+{
+  "/(auth)/forgot-password/page": "app/(auth)/forgot-password/page.js",
+  "/(auth)/login/page": "app/(auth)/login/page.js",
+  "/(auth)/register/page": "app/(auth)/register/page.js",
+  "/(protected)/admin/users/page": "app/(protected)/admin/users/page.js",
+  "/(protected)/dashboard/page": "app/(protected)/dashboard/page.js",
+  "/(protected)/sessions/page": "app/(protected)/sessions/page.js",
+  "/(protected)/settings/page": "app/(protected)/settings/page.js",
+  "/(store)/page": "app/(store)/page.js",
+  "/(store)/products/[sku]/page": "app/(store)/products/[sku]/page.js",
+  "/(store)/products/page": "app/(store)/products/page.js",
+  "/_global-error/page": "app/_global-error/page.js",
+  "/_not-found/page": "app/_not-found/page.js",
+  "/favicon.ico/route": "app/favicon.ico/route.js"
+}

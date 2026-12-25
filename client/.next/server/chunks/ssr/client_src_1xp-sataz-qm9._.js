@@ -1,0 +1,3 @@
+module.exports=[(()=>{"use strict";return[70884,a=>{var b=a.i(7997),c=a.i(44929);a.s(["default",0,function({children:a}){return(0,b.jsx)(c.AuthShell,{children:a})}])},25967,a=>{let b=(0,a.i(11857).registerClientReference)(function(){throw Error("Attempted to call AuthShell() from the server but AuthShell is on the client. It's not possible to invoke a client function from the server, it can only be rendered as a Component or passed to props of a Client Component.")},"[project]/client/src/components/auth/AuthShell.tsx","AuthShell");a.s(["AuthShell",0,b])},44929,a=>{var b=a.i(25967);a.n(b)}]})(),52605,function(a){a.n(a.i(70884))}];
+
+//# sourceMappingURL=client_src_1xp-sataz-qm9._.js.map

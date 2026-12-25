@@ -1,0 +1,8 @@
+export const RATE_LIMITS = {
+  WINDOW_MS: 15 * 60 * 1000,
+  GLOBAL_MAX: 300,
+  LOGIN_MAX: 15,
+  REGISTER_MAX: 10,
+  REFRESH_MAX: 60,
+  PASSWORD_MAX: 8,
+} as const;

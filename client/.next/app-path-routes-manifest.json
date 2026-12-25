@@ -1,0 +1,15 @@
+{
+  "/(auth)/forgot-password/page": "/forgot-password",
+  "/(auth)/login/page": "/login",
+  "/(auth)/register/page": "/register",
+  "/(protected)/admin/users/page": "/admin/users",
+  "/(protected)/dashboard/page": "/dashboard",
+  "/(protected)/sessions/page": "/sessions",
+  "/(protected)/settings/page": "/settings",
+  "/(store)/page": "/",
+  "/(store)/products/[sku]/page": "/products/[sku]",
+  "/(store)/products/page": "/products",
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/favicon.ico/route": "/favicon.ico"
+}
