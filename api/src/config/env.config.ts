@@ -26,10 +26,30 @@ const envSchema = z.object({
     .optional()
     .transform((v) => v === "true"),
   COOKIE_DOMAIN: z.string().optional(),
+  CLOUDINARY_URL: z.string().optional(),
   CLOUDINARY_CLOUD_NAME: z.string().optional(),
   CLOUDINARY_API_KEY: z.string().optional(),
   CLOUDINARY_API_SECRET: z.string().optional(),
 });
+
+function parseCloudinaryUrl(url?: string): {
+  cloudName?: string;
+  apiKey?: string;
+  apiSecret?: string;
+} {
+  if (!url) return {};
+  try {
+    const parsedUrl = new URL(url);
+    if (parsedUrl.protocol !== "cloudinary:") return {};
+    return {
+      cloudName: parsedUrl.hostname || undefined,
+      apiKey: parsedUrl.username ? decodeURIComponent(parsedUrl.username) : undefined,
+      apiSecret: parsedUrl.password ? decodeURIComponent(parsedUrl.password) : undefined,
+    };
+  } catch {
+    return {};
+  }
+}
 
 const parsed = envSchema.safeParse(process.env);
 
@@ -39,10 +59,15 @@ if (!parsed.success) {
 }
 
 const data = parsed.data;
+const fromCloudinaryUrl = parseCloudinaryUrl(data.CLOUDINARY_URL);
+const cloudinaryCloudName = data.CLOUDINARY_CLOUD_NAME || fromCloudinaryUrl.cloudName;
+const cloudinaryApiKey = data.CLOUDINARY_API_KEY || fromCloudinaryUrl.apiKey;
+const cloudinaryApiSecret = data.CLOUDINARY_API_SECRET || fromCloudinaryUrl.apiSecret;
+
 const cloudinaryValues = [
-  data.CLOUDINARY_CLOUD_NAME,
-  data.CLOUDINARY_API_KEY,
-  data.CLOUDINARY_API_SECRET,
+  cloudinaryCloudName,
+  cloudinaryApiKey,
+  cloudinaryApiSecret,
 ];
 
 if (cloudinaryValues.some(Boolean) && !cloudinaryValues.every(Boolean)) {
@@ -68,6 +93,9 @@ if (data.NODE_ENV === "production") {
 
 export const env = {
   ...data,
+  CLOUDINARY_CLOUD_NAME: cloudinaryCloudName,
+  CLOUDINARY_API_KEY: cloudinaryApiKey,
+  CLOUDINARY_API_SECRET: cloudinaryApiSecret,
   isProd: data.NODE_ENV === "production",
   cookieSecure: data.COOKIE_SECURE ?? data.NODE_ENV === "production",
   corsOrigins: data.CORS_ORIGIN.split(",")
